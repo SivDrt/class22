@@ -39,11 +39,11 @@
 }
 
 .product-card.off {
-    background-color: var(--error-color); /* אדום */
+    background-color: var(--error-color); 
 }
 
 .product-card.on {
-    background-color: var(--success-color); /* ירוק */
+    background-color: var(--success-color); 
     box-shadow: 0 10px 20px rgba(46, 204, 113, 0.4);
 }
 

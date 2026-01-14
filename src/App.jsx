@@ -11,7 +11,7 @@ function App() {
       <Routes>
         <Route path="/" element={<HomePage />} />
         <Route path="/addroom" element={<AddRoomPage />} />
-        {/* נתיב דינמי עבור כל חדר לפי שמו */}
+        {}
         <Route path="/room/:roomName" element={<RoomPage />} />
       </Routes>
     </div>

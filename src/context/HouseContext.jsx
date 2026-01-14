@@ -5,15 +5,15 @@ const HouseContext = createContext();
 export const useHouse = () => useContext(HouseContext);
 
 export const HouseProvider = ({ children }) => {
-  // מערך החדרים. כל חדר מכיל שם, סוג, צבע ומערך מוצרים.
+
   const [rooms, setRooms] = useState([]);
 
-  // הוספת חדר חדש
+
   const addRoom = (newRoom) => {
     setRooms([...rooms, { ...newRoom, products: [] }]);
   };
 
-  // הוספת מוצר לחדר ספציפי
+
   const addProductToRoom = (roomName, productType) => {
     setRooms(rooms.map(room => {
       if (room.name === roomName) {
@@ -26,7 +26,6 @@ export const HouseProvider = ({ children }) => {
     }));
   };
 
-  // שינוי סטטוס מוצר (הדלקה/כיבוי)
   const toggleProductState = (roomName, productId) => {
     setRooms(rooms.map(room => {
       if (room.name === roomName) {

@@ -1,13 +1,12 @@
 import React from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useHouse } from '../context/HouseContext';
-import { FaPlus } from 'react-icons/fa'; // אייקון פלוס
+import { FaPlus } from 'react-icons/fa'; 
 
 const HomePage = () => {
   const { rooms } = useHouse();
   const navigate = useNavigate();
 
-  // סגנון לכפתור ההוספה העגול
   const addButtonStyle = {
     width: '100px',
     height: '100px',
@@ -26,7 +25,7 @@ const HomePage = () => {
 
   return (
     <div>
-      {/* אזור הצגת החדרים */}
+      {}
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: '20px', justifyContent: 'center', marginBottom: '40px' }}>
         {rooms.map((room, index) => (
           <Link 
@@ -35,12 +34,12 @@ const HomePage = () => {
             style={{
               width: '120px',
               height: '120px',
-              backgroundColor: room.color, // צבע החדר שנבחר
+              backgroundColor: room.color, 
               display: 'flex',
               justifyContent: 'center',
               alignItems: 'center',
               textDecoration: 'none',
-              color: 'white', // הנחה שטקסט לבן יראה טוב על רוב הצבעים
+              color: 'white', 
               fontWeight: 'bold',
               fontSize: '1.5rem',
               borderRadius: '15px',
@@ -56,7 +55,7 @@ const HomePage = () => {
         ))}
       </div>
 
-      {/* כפתור הוספת חדר */}
+      {}
       <button style={addButtonStyle} onClick={() => navigate('/addroom')}>
         <FaPlus />
       </button>

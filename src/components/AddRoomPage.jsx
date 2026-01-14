@@ -8,31 +8,31 @@ const AddRoomPage = () => {
 
   const [roomType, setRoomType] = useState('');
   const [roomName, setRoomName] = useState('');
-  const [roomColor, setRoomColor] = useState('#3498db'); // צבע דיפולטיבי יפה
+  const [roomColor, setRoomColor] = useState('#3498db'); 
 
   const handleSubmit = () => {
-    // ולידציה: בדיקה אם שם החדר כבר קיים
+    
     const nameExists = rooms.some(r => r.name === roomName);
 
     if (roomType === '' || roomName === '' || roomName.length > 5 || nameExists) {
       alert('ERROR');
-       // לפי ההוראות בתמונה 5 למטה - חוזרים לדף הבית גם במקרה שגיאה
+       
        navigate('/');
       return;
     }
 
-    // הוספת החדר
+
     addRoom({
       type: roomType,
       name: roomName,
       color: roomColor
     });
 
-    // מעבר חזרה לדף הבית
+
     navigate('/');
   };
 
-  // סגנונות לטופס
+
   const inputStyle = {
     padding: '12px',
     borderRadius: '8px',

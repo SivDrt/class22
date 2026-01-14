@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useParams } from 'react-router-dom';
 import { useHouse } from '../context/HouseContext';
-import { FaLightbulb, FaMusic, FaShower, FaWind, FaPlusCircle } from 'react-icons/fa'; // תוקן כאן ל-FaMusic
+import { FaLightbulb, FaMusic, FaShower, FaWind, FaPlusCircle } from 'react-icons/fa'; 
 import './RoomPage.css';
 
 const RoomPage = () => {
@@ -10,7 +10,6 @@ const RoomPage = () => {
   const [showAddProduct, setShowAddProduct] = useState(false);
   const [selectedProduct, setSelectedProduct] = useState('');
 
-  // מציאת החדר הנוכחי לפי השם ב-URL
   const currentRoom = rooms.find(r => r.name === roomName);
 
   if (!currentRoom) {
@@ -20,7 +19,7 @@ const RoomPage = () => {
   const productOptions = [
     { value: 'מזגן', label: 'מזגן', icon: <FaWind /> },
     { value: 'מנורה', label: 'מנורה', icon: <FaLightbulb /> },
-    { value: 'מערכת סטריאו', label: 'מערכת סטריאו', icon: <FaMusic /> }, // תוקן גם כאן
+    { value: 'מערכת סטריאו', label: 'מערכת סטריאו', icon: <FaMusic /> }, 
     { value: 'דוד', label: 'דוד', icon: <FaShower /> },
   ];
 
@@ -29,31 +28,30 @@ const RoomPage = () => {
        alert('ERROR'); return;
     }
       
-    // בדיקה 1: מקסימום 5 מוצרים בחדר
+ 
     if (currentRoom.products.length >= 5) {
       alert('ERROR: מקסימום 5 מוצרים בחדר');
       return;
     }
 
-    // בדיקה 2: דוד רק באמבטיה
+    
     if (selectedProduct === 'דוד' && currentRoom.type !== 'אמבטיה/שירותים') {
       alert('ERROR: דוד ניתן להוסיף רק לאמבטיה');
       return;
     }
 
-    // בדיקה 3: מקסימום מערכת סטריאו אחת
+   
     if (selectedProduct === 'מערכת סטריאו' && currentRoom.products.some(p => p.type === 'מערכת סטריאו')) {
       alert('ERROR: כבר קיימת מערכת סטריאו בחדר זה');
       return;
     }
 
-    // הוספה מוצלחת
+
     addProductToRoom(currentRoom.name, selectedProduct);
-    setShowAddProduct(false); // סגירת חלונית ההוספה
-    setSelectedProduct(''); // איפוס הבחירה
+    setShowAddProduct(false); 
+    setSelectedProduct(''); 
   };
 
-  // פונקציית עזר לקבלת האייקון הנכון למוצר
   const getProductIcon = (type) => {
       const option = productOptions.find(opt => opt.value === type);
       return option ? option.icon : null;
@@ -66,14 +64,14 @@ const RoomPage = () => {
         <p><strong>סוג החדר:</strong> {currentRoom.type}</p>
       </div>
 
-      {/* כפתור לפתיחת אזור הוספת מוצר */}
+      {}
       {!showAddProduct && (
         <button className="btn-primary" onClick={() => setShowAddProduct(true)}>
           הוסף מוצר <FaPlusCircle style={{marginRight: '8px', verticalAlign: 'middle'}}/>
         </button>
       )}
 
-      {/* אזור הוספת מוצר (מופיע רק כשלוחצים) - תמונה 0 */}
+      {}
       {showAddProduct && (
         <div className="add-product-section">
           <h3 style={{marginBottom: '15px'}}>בחר מוצר</h3>
@@ -94,7 +92,7 @@ const RoomPage = () => {
         </div>
       )}
 
-      {/* רשת המוצרים - תמונה 2 */}
+      {}
       <div className="products-grid">
         {currentRoom.products.map((product) => (
           <div 
